@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="CRAZY MOMOS, Mahadevpura Wardha. Shop-only ordering, visit streak and free roll rewards." />
+  <meta name="theme-color" content="#1c1008" />
+  <title>CRAZY MOMOS — Mahadevpura, Wardha</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CRAZY MOMOS home">
+      <span class="brand-mark" aria-hidden="true">CM</span>
+      <span><strong>CRAZY MOMOS</strong><small>Mahadevpura • Wardha</small></span>
+    </a>
+    <nav class="view-switch" aria-label="Website sections">
+      <button id="showCustomerBtn" class="switch-btn active" type="button">Customer</button>
+      <button id="showAdminBtn" class="switch-btn" type="button">Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= CUSTOMER ================= -->
+    <div id="customerView">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Shop par order • No home delivery</p>
+          <h1>Garam momos,<br /><span>crazy taste.</span></h1>
+          <p class="hero-text">Menu dekho, shop par order karo, online payment ka screenshot bhejo. Admin approve karega to tumhari visit streak badhegi.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menuSection">Menu dekho</a>
+            <a class="btn btn-ghost" href="#accountSection">Meri streak</a>
+          </div>
+          <div class="shop-meta">
+            <span id="shopStatusBadge" class="badge badge-muted">Status load ho raha hai…</span>
+            <span id="freeRollBadge" class="badge badge-gold">Free roll offer load ho raha hai…</span>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Shop information">
+          <p class="card-kicker">Shop info</p>
+          <h2>CRAZY MOMOS</h2>
+          <p>Mahadevpura, Wardha<br />Seva Trends ke beside</p>
+          <p class="phone-links">
+            <a href="tel:+919404370623">9404370623</a>
+            <a href="tel:+919595595000">9595595000</a>
+          </p>
+          <div class="offer-box">
+            <strong id="offerTitle">Visit streak reward</strong>
+            <span id="offerText">Approved visits par free roll milega.</span>
+          </div>
+        </aside>
+      </section>
+
+      <section id="menuSection" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Fresh &amp; hot</p>
+            <h2>Menu</h2>
+          </div>
+          <button id="refreshMenuBtn" class="btn btn-small btn-ghost" type="button">Refresh</button>
+        </div>
+        <div id="menuMessage" class="message" role="status" aria-live="polite"></div>
+        <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="section two-col">
+        <div id="accountSection" class="panel">
+          <p class="eyebrow">Customer account</p>
+          <h2>Counter OTP verify</h2>
+          <p class="muted">Pehli baar naam aur mobile number daalo, phir shop counter se 4-digit code lekar yahan daalo. Koi SMS/WhatsApp OTP nahi aayega — ye bilkul free hai. Naam mein sirf letters aur space chalenge, number accept nahi hoga.</p>
+
+          <div id="profileBox" class="profile-box hidden"></div>
+
+          <form id="otpRequestForm" novalidate>
+            <label>
+              Tumhara naam
+              <input id="customerName" name="customerName" type="text" autocomplete="name" placeholder="Example: Rahul Sharma" maxlength="60" />
+            </label>
+            <label>
+              Mobile number
+              <span class="phone-input"><span>+91</span><input id="customerPhone" name="customerPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" maxlength="10" /></span>
+            </label>
+            <button id="sendOtpBtn" class="btn btn-primary btn-block" type="submit">Counter OTP maango</button>
+          </form>
+
+          <form id="otpVerifyForm" class="hidden" novalidate>
+            <label>
+              Counter code
+              <input id="otpCode" name="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Counter se mila 4-digit code" maxlength="4" />
+            </label>
+            <button id="verifyOtpBtn" class="btn btn-primary btn-block" type="submit">Code verify karo</button>
+            <button id="changeNumberBtn" class="btn btn-ghost btn-block" type="button">Number change karo</button>
+          </form>
+
+          <div id="accountMessage" class="message" role="status" aria-live="polite"></div>
+          <p class="muted"><small>Verify hone ke baad isi phone/browser mein tumhari streak save rahegi. Browser data clear mat karna, warna profile wapas lane ke liye shop par admin ki help lagegi.</small></p>
+        </div>
+
+        <div class="panel checkout-panel">
+          <p class="eyebrow">Shop order</p>
+          <h2>Cart &amp; payment proof</h2>
+          <div id="cartBox" class="cart-box"></div>
+          <label class="file-label">
+            Online payment screenshot
+            <input id="paymentScreenshot" type="file" accept="image/jpeg,image/png,image/webp" />
+            <small>JPG, PNG ya WebP • maximum 5 MB. Screenshot ke bina order submit nahi hoga.</small>
+          </label>
+          <div id="screenshotPreview" class="image-preview hidden"></div>
+          <button id="placeOrderBtn" class="btn btn-primary btn-block" type="button">Order + screenshot bhejo</button>
+          <div id="orderMessage" class="message" role="status" aria-live="polite"></div>
+          <div id="latestProofBox" class="proof-status hidden"></div>
+        </div>
+      </section>
+
+      <section class="section two-col">
+        <div class="panel">
+          <p class="eyebrow">Rating</p>
+          <h2>Taste kaisa laga?</h2>
+          <form id="ratingForm" novalidate>
+            <div id="starPicker" class="star-picker" role="radiogroup" aria-label="Star rating">
+              <button type="button" data-stars="1" aria-label="1 star">★</button>
+              <button type="button" data-stars="2" aria-label="2 stars">★</button>
+              <button type="button" data-stars="3" aria-label="3 stars">★</button>
+              <button type="button" data-stars="4" aria-label="4 stars">★</button>
+              <button type="button" data-stars="5" aria-label="5 stars">★</button>
+            </div>
+            <label>
+              Comment (optional)
+              <textarea id="ratingComment" rows="3" maxlength="300" placeholder="Apna experience likho…"></textarea>
+            </label>
+            <button id="submitRatingBtn" class="btn btn-primary btn-block" type="submit">Rating submit karo</button>
+          </form>
+          <div id="ratingMessage" class="message" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Customers bol rahe hain</p>
+              <h2>Ratings</h2>
+            </div>
+            <strong id="ratingAverage" class="rating-average">—</strong>
+          </div>
+          <div id="ratingsList" class="stack-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= ADMIN ================= -->
+    <div id="adminView" class="hidden">
+      <section class="section admin-shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Owner only</p>
+            <h2>Admin Panel</h2>
+          </div>
+          <button id="adminLogoutBtn" class="btn btn-ghost hidden" type="button">Admin logout</button>
+        </div>
+
+        <form id="adminLoginForm" class="panel admin-login" novalidate>
+          <h3>Admin login</h3>
+          <p class="muted">Sirf approved admin account se login hoga. Customer account yahan accept nahi hoga.</p>
+          <label>
+            Email
+            <input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email" required />
+          </label>
+          <label>
+            Password
+            <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Admin password" required />
+          </label>
+          <button id="adminLoginBtn" class="btn btn-primary btn-block" type="submit">Admin login karo</button>
+          <div id="adminLoginMessage" class="message" role="status" aria-live="polite"></div>
+        </form>
+
+        <div id="adminDashboard" class="hidden">
+          <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+            <button type="button" class="admin-tab active" data-admin-tab="counterOtps">Counter OTP</button>
+            <button type="button" class="admin-tab" data-admin-tab="approvals">Approval</button>
+            <button type="button" class="admin-tab" data-admin-tab="customers">Customers</button>
+            <button type="button" class="admin-tab" data-admin-tab="orders">Orders</button>
+            <button type="button" class="admin-tab" data-admin-tab="ratings">Ratings</button>
+            <button type="button" class="admin-tab" data-admin-tab="menu">Menu Setting</button>
+            <button type="button" class="admin-tab" data-admin-tab="settings">Settings</button>
+          </div>
+          <div id="adminMessage" class="message" role="status" aria-live="polite"></div>
+
+          <section class="admin-pane" data-admin-pane="counterOtps">
+            <div class="section-head compact">
+              <h3>Counter OTP requests</h3>
+              <button class="btn btn-small btn-ghost" type="button" data-admin-refresh="counterOtps">Refresh</button>
+            </div>
+            <p class="muted">Customer naam aur mobile number batayega. Neeche uske naam ke saamne wala code counter se bata do. Code 10 minute valid hai.</p>
+            <div id="adminCounterOtps" class="stack-list"></div>
+          </section>
+
+          <section class="admin-pane hidden" data-admin-pane="approvals">
+            <div class="section-head compact">
+              <h3>Pending payment approvals</h3>
+              <button class="btn btn-small btn-ghost" type="button" data-admin-refresh="approvals">Refresh</button>
+            </div>
+            <div id="adminApprovals" class="stack-list"></div>
+          </section>
+
+          <section class="admin-pane hidden" data-admin-pane="customers">
+            <div class="section-head compact">
+              <h3>Customers &amp; streaks</h3>
+              <button class="btn btn-small btn-ghost" type="button" data-admin-refresh="customers">Refresh</button>
+            </div>
+            <div id="adminCustomers" class="stack-list"></div>
+          </section>
+
+          <section class="admin-pane hidden" data-admin-pane="orders">
+            <div class="section-head compact">
+              <h3>Orders</h3>
+              <button class="btn btn-small btn-ghost" type="button" data-admin-refresh="orders">Refresh</button>
+            </div>
+            <div id="adminOrders" class="stack-list"></div>
+          </section>
+
+          <section class="admin-pane hidden" data-admin-pane="ratings">
+            <div class="section-head compact">
+              <h3>Ratings</h3>
+              <button class="btn btn-small btn-ghost" type="button" data-admin-refresh="ratings">Refresh</button>
+            </div>
+            <div id="adminRatings" class="stack-list"></div>
+          </section>
+
+          <section class="admin-pane hidden" data-admin-pane="menu">
+            <div class="panel menu-setting-panel">
+              <p class="eyebrow">No-code setting</p>
+              <h3>+ Naya menu item add karo</h3>
+              <form id="addMenuForm" class="form-grid" novalidate>
+                <label>Item name<input id="newItemName" type="text" maxlength="80" placeholder="Example: Steam Momos" required /></label>
+                <label>Category<input id="newItemCategory" type="text" maxlength="50" value="Momos" required /></label>
+                <label>Price (₹)<input id="newItemPrice" type="number" min="0" step="0.01" placeholder="Example: 80" /></label>
+                <label>Sort order<input id="newItemSort" type="number" step="1" value="0" /></label>
+                <label class="wide">Item photo<input id="newItemPhoto" type="file" accept="image/jpeg,image/png,image/webp" /><small>JPG, PNG ya WebP • maximum 5 MB</small></label>
+                <label class="check-label wide"><input id="newItemAvailable" type="checkbox" checked /> Customer menu mein available dikhao</label>
+                <button id="addMenuBtn" class="btn btn-primary wide" type="submit">Menu item add karo</button>
+              </form>
+            </div>
+            <div class="section-head compact">
+              <h3>Existing menu items</h3>
+              <button class="btn btn-small btn-ghost" type="button" data-admin-refresh="menu">Refresh</button>
+            </div>
+            <div id="adminMenuItems" class="stack-list"></div>
+          </section>
+
+          <section class="admin-pane hidden" data-admin-pane="settings">
+            <form id="settingsForm" class="panel settings-panel" novalidate>
+              <h3>Shop settings</h3>
+              <label>
+                Kitni approved visits par 1 roll FREE?
+                <input id="settingFreeRollVisits" type="number" min="1" max="100" step="1" required />
+              </label>
+              <label class="check-label"><input id="settingShopOpen" type="checkbox" /> Shop open hai</label>
+              <button id="saveSettingsBtn" class="btn btn-primary" type="submit">Settings save karo</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <strong>CRAZY MOMOS</strong>
+    <span>Mahadevpura, Wardha • Seva Trends ke beside • Sirf shop par order</span>
+    <span><a href="tel:+919404370623">9404370623</a> • <a href="tel:+919595595000">9595595000</a></span>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
