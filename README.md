@@ -1,7 +1,5 @@
 # CRAZY MOMOS — Public Website
 
-Deploy-ready static website connected to the CRAZY MOMOS Supabase backend.
-No build step is required.
 
 ## Files
 
@@ -9,36 +7,6 @@ No build step is required.
 - `styles.css` — mobile-first styling
 - `app.js` — Supabase customer/admin logic
 - `config.js` — public Supabase Project URL and publishable key
-
-The publishable key is intended for browser use. Access to data is controlled
-by Supabase Row Level Security policies. Never put a service-role/secret key
-or database password in this website.
-
-## Private GitHub repository + deploy
-
-Keep the code private:
-
-1. On GitHub, choose **New repository**.
-2. Repository name: `crazy-momos-website`.
-3. Select **Private**. Do not select Public.
-4. Create the repository, then upload these files to the repository root:
-   `index.html`, `styles.css`, `app.js`, `config.js`, `README.md`,
-   `.gitignore`.
-5. In Vercel, choose **Add New → Project → Import Git Repository** and
-   select the private repository. Authorize Vercel's GitHub app only for
-   this repository if GitHub asks.
-6. Framework preset: **Other**. Root Directory: `./`.
-   Leave Build Command empty. Output Directory: `.`.
-7. Deploy. Future pushes to the main branch will redeploy automatically.
-
-Netlify can also import the same private GitHub repository:
-**Add new site → Import an existing project → GitHub**. Leave the build
-command empty and set the publish directory to `.`.
-
-A private repository keeps the source code private on GitHub. The deployed
-website files still run in the customer's browser, so the publishable key in
-`config.js` is visible there by design; Supabase RLS protects the data.
-Never commit a service-role/secret key or database password.
 
 ## What works
 
